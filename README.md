@@ -35,7 +35,7 @@ Hover over, tap or tab to any sentence to see its similarity score and the chang
 
 ### Prerequisites
 
-- Node.js 22+ (`.nvmrc` pins 24)
+- Node.js 22+ (`.nvmrc` pins 26)
 - [Bun](https://bun.sh), the package manager (`bun.lock`)
 - A Cloudflare account. No API keys or `.env` files are needed: the app reaches Workers AI and KV through the bindings in `wrangler.jsonc`.
 
