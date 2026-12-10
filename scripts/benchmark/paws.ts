@@ -3,9 +3,9 @@
  * an outside check on our triplets. Keeps pair similarities only, and resumes
  * from them. Results are written after each model.
  *
- *   npm run benchmark:paws -- prepare   (download and check the pairs)
- *   npm run benchmark:paws -- sample    (time a few pairs, write no results)
- *   npm run benchmark:paws
+ *   bun run benchmark:paws -- prepare   (download and check the pairs)
+ *   bun run benchmark:paws -- sample    (time a few pairs, write no results)
+ *   bun run benchmark:paws
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { OLLAMA_MODELS } from "./models";
