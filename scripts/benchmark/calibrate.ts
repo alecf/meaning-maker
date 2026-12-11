@@ -1,10 +1,10 @@
 /**
  * Compares each model's vectors and verdicts between Workers AI and Ollama.
- * Needs `npx wrangler login` and a running Ollama. Vectors are cached, so a
+ * Needs `bunx wrangler login` and a running Ollama. Vectors are cached, so a
  * rerun only pays for what's missing.
  *
- *   npm run benchmark:calibrate
- *   npm run benchmark:calibrate:context   (approved triplets, 8 sentences of filler)
+ *   bun run benchmark:calibrate
+ *   bun run benchmark:calibrate:context   (approved triplets, 8 sentences of filler)
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";

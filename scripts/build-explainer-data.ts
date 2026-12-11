@@ -3,9 +3,9 @@
  *
  * Runs the app's own sentence splitting, windowing and Workers AI embedder
  * over a few public-domain texts, so the page shows exactly what the app
- * computes. Needs `npx wrangler login` (Workers AI is always remote).
+ * computes. Needs `bunx wrangler login` (Workers AI is always remote).
  *
- *   npm run explainer:data
+ *   bun run explainer:data
  */
 import { writeFileSync } from "node:fs";
 import type { Embedder } from "@/util/embedding";

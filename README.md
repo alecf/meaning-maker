@@ -35,7 +35,8 @@ Hover over, tap or tab to any sentence to see its similarity score and the chang
 
 ### Prerequisites
 
-- Node.js 22+ (`.nvmrc` pins 24)
+- Node.js 22+ (`.nvmrc` pins 26)
+- [Bun](https://bun.sh), the package manager (`bun.lock`)
 - A Cloudflare account. No API keys or `.env` files are needed: the app reaches Workers AI and KV through the bindings in `wrangler.jsonc`.
 
 ### Setup
@@ -43,19 +44,19 @@ Hover over, tap or tab to any sentence to see its similarity score and the chang
 1. Clone the repo and install dependencies:
 
    ```bash
-   npm install
+   bun install
    ```
 
-2. Log in to Cloudflare. Workers AI has no local simulator, so even `npm run dev` calls the real models on your account (and is billed as Workers AI usage):
+2. Log in to Cloudflare. Workers AI has no local simulator, so even `bun run dev` calls the real models on your account (and is billed as Workers AI usage):
 
    ```bash
-   npx wrangler login
+   bunx wrangler login
    ```
 
 3. Start the dev server:
 
    ```bash
-   npm run dev
+   bun run dev
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000).
@@ -65,21 +66,21 @@ In dev, `initOpenNextCloudflareForDev()` in `next.config.js` exposes the binding
 ## Common Commands
 
 ```bash
-npm run dev         # Start the Next.js dev server (with Cloudflare bindings)
-npm run build       # Plain `next build` (also run by the OpenNext build)
-npm run preview     # Build for Workers and run it locally in workerd
-npm run deploy      # Build for Workers and deploy (needs `wrangler login`)
-npm run cf-typegen  # Regenerate cloudflare-env.d.ts after editing wrangler.jsonc
-npm run lint        # Run Biome linter
-npm run lint:fix    # Run Biome linter and apply safe fixes
-npm run typecheck   # Check TypeScript types
-npm test            # Run Vitest tests
-npm run explainer:data  # Regenerate docs/data.json for the explainer (needs `wrangler login`)
+bun run dev         # Start the Next.js dev server (with Cloudflare bindings)
+bun run build       # Plain `next build` (also run by the OpenNext build)
+bun run preview     # Build for Workers and run it locally in workerd
+bun run deploy      # Build for Workers and deploy (needs `wrangler login`)
+bun run cf-typegen  # Regenerate cloudflare-env.d.ts after editing wrangler.jsonc
+bun run lint        # Run Biome linter
+bun run lint:fix    # Run Biome linter and apply safe fixes
+bun run typecheck   # Check TypeScript types
+bun run test        # Run Vitest tests
+bun run explainer:data  # Regenerate docs/data.json for the explainer (needs `wrangler login`)
 ```
 
 ## Explainer page
 
-`docs/` is a static page served by GitHub Pages at [alecf.com/meaning-maker](https://alecf.com/meaning-maker/). `docs/index.html` loads `docs/data.json`, which `scripts/build-explainer-data.ts` generates by running the app's own sentence splitting, windowing and Workers AI embedder over a few public-domain texts. Rerun `npm run explainer:data` after changing the model or windowing so the page stays accurate. To preview locally, serve the folder (e.g. `npx serve docs`), since the page fetches its data.
+`docs/` is a static page served by GitHub Pages at [alecf.com/meaning-maker](https://alecf.com/meaning-maker/). `docs/index.html` loads `docs/data.json`, which `scripts/build-explainer-data.ts` generates by running the app's own sentence splitting, windowing and Workers AI embedder over a few public-domain texts. Rerun `bun run explainer:data` after changing the model or windowing so the page stays accurate. To preview locally, serve the folder (e.g. `bunx serve docs`), since the page fetches its data.
 
 ## Deploying
 
@@ -87,11 +88,11 @@ Production deploys run on [Cloudflare Workers Builds](https://developers.cloudfl
 
 1. Go to **Workers & Pages** > **Create** > **Import a repository**, and connect this GitHub repo.
 2. Set the project name to `meaning-maker`. It must match `name` in `wrangler.jsonc`.
-3. Set **Build command** to `npx opennextjs-cloudflare build`.
-4. Set **Deploy command** to `npx opennextjs-cloudflare deploy`.
-5. Optional: to build other branches too, enable builds for non-production branches and set their command to `npx opennextjs-cloudflare upload`. It uploads a new version with its own preview URL without deploying it to production.
+3. Set **Build command** to `bunx opennextjs-cloudflare build`.
+4. Set **Deploy command** to `bunx opennextjs-cloudflare deploy`.
+5. Optional: to build other branches too, enable builds for non-production branches and set their command to `bunx opennextjs-cloudflare upload`. It uploads a new version with its own preview URL without deploying it to production.
 
-You don't need any build or runtime variables. The build uses Node from `.nvmrc`. On the first deploy, Wrangler auto-provisions the KV namespace (named `meaning-maker-embed-cache`) because `wrangler.jsonc` gives no `id`. Later deploys reuse it.
+Set the build variable `BUN_VERSION` to the version in `packageManager` in `package.json` (currently `1.4.4`), so Workers Builds installs from `bun.lock` with the same Bun as CI. No other build or runtime variables are needed. The build uses Node from `.nvmrc`. On the first deploy, Wrangler auto-provisions the KV namespace (named `meaning-maker-embed-cache`) because `wrangler.jsonc` gives no `id`. Later deploys reuse it.
 
 GitHub Actions CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, and the OpenNext build. It doesn't deploy.
 

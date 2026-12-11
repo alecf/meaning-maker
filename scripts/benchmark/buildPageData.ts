@@ -2,7 +2,7 @@
  * Writes what /benchmark reads from data/benchmark. Rerun after a benchmark or
  * PAWS run.
  *
- *   npm run benchmark:page
+ *   bun run benchmark:page
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { buildPageData, type PawsResults, type Results } from "./pageData";

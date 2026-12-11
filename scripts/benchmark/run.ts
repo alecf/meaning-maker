@@ -3,7 +3,7 @@
  * Vectors are cached, so a rerun only pays for what's missing. A model that
  * fails goes under `missing`, never in as a score of zero.
  *
- *   npm run benchmark
+ *   bun run benchmark
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadEnvFile } from "node:process";
