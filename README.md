@@ -92,7 +92,7 @@ Production deploys run on [Cloudflare Workers Builds](https://developers.cloudfl
 4. Set **Deploy command** to `bunx opennextjs-cloudflare deploy`.
 5. Optional: to build other branches too, enable builds for non-production branches and set their command to `bunx opennextjs-cloudflare upload`. It uploads a new version with its own preview URL without deploying it to production.
 
-Set the build variable `BUN_VERSION` to the version in `packageManager` in `package.json` (currently `1.4.4`), so Workers Builds installs from `bun.lock` with the same Bun as CI. No other build or runtime variables are needed. The build uses Node from `.nvmrc`. On the first deploy, Wrangler auto-provisions the KV namespace (named `meaning-maker-embed-cache`) because `wrangler.jsonc` gives no `id`. Later deploys reuse it.
+Set the build variable `BUN_VERSION` to the version in `packageManager` in `package.json` (currently `1.5.0`), so Workers Builds installs from `bun.lock` with the same Bun as CI. No other build or runtime variables are needed. The build uses Node from `.nvmrc`. On the first deploy, Wrangler auto-provisions the KV namespace (named `meaning-maker-embed-cache`) because `wrangler.jsonc` gives no `id`. Later deploys reuse it.
 
 GitHub Actions CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, and the OpenNext build. It doesn't deploy.
 
