@@ -27,7 +27,7 @@
     "@huggingface/tokenizers": "^0.2.0",
     "@opennextjs/cloudflare": "^1.21.0",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "ai": "^7.1.4",
     "dataloader": "^2.2.3",
