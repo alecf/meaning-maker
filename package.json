@@ -40,7 +40,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "sentence-splitter": "^5.1.0",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "unified": "^11.0.5",
     "workers-ai-provider": "^4.0.1"
   },
