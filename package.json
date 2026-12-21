@@ -29,7 +29,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "ai": "^7.1.4",
+    "ai": "^7.1.14",
     "dataloader": "^2.2.3",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "next": "16.5.3",
