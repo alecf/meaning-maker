@@ -24,12 +24,12 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@huggingface/tokenizers": "^0.2.0",
+    "@huggingface/tokenizers": "^0.3.0",
     "@opennextjs/cloudflare": "^1.21.2",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "ai": "^7.1.14",
+    "ai": "^7.1.20",
     "dataloader": "^2.2.3",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "next": "16.5.3",
@@ -39,7 +39,7 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "sentence-splitter": "^5.1.0",
+    "sentence-splitter": "^5.1.2",
     "typescript": "7.1.2",
     "unified": "^11.0.5",
     "workers-ai-provider": "^4.0.1"
